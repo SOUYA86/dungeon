@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja" data-save-slot="events">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#121218">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>特別な階の練習</title>
+</head>
+<body>
+<link rel="stylesheet" href="../assets/index-DInp46H_.css">
+<div id="app">
+      <div id="game-container">
+        <div id="left-col">
+        <div id="sticky-stack">
+        <div id="map-area">
+          <canvas id="game-canvas"></canvas>
+          <button id="map-toggle" type="button" title="踏破した範囲の地図を重ねる/消す (m)">地図</button>
+          <button id="sfc-toggle" type="button" title="BGMをスーパーファミコン風(標準)とオーケストラで切り替える">SFC</button>
+          <button id="pad-toggle" type="button" title="画面のタップ操作と、十字キーとボタンの操作を切り替える">パッド</button>
+          <button id="dpad-mode" type="button" title="十字キーを、触れたところから滑らせて動かすフリック操作に切り替える(もう一度で戻す)" hidden>十字</button>
+          <button id="full-toggle" type="button" title="アドレスバーなどを消して画面いっぱいにする(もう一度で戻す)" hidden>全画面</button>
+          <div id="ask" hidden>
+            <p id="ask-text"></p>
+            <div id="ask-buttons">
+              <button id="ask-yes" type="button">はい</button>
+              <button id="ask-no" type="button">いいえ</button>
+            </div>
+          </div>
+          <div id="map-hud">
+            <span class="hud-item"><span class="hud-label">称号</span><span id="level-text" class="hud-value">0</span></span>
+            <span class="hud-item"><span class="hud-label">階</span><span id="floor-text" class="hud-value">1</span></span>
+            <span class="hud-item">
+              <span class="hud-label">HP</span>
+              <span class="bar hud-bar"><span id="hp-fill" class="bar-fill"></span></span>
+              <span id="hp-text" class="hud-value">--/--</span>
+            </span>
+            <span class="hud-item">
+              <span class="hud-label">満腹</span>
+              <span class="bar hud-bar"><span id="satiety-fill" class="bar-fill satiety"></span></span>
+              <span id="satiety-text" class="hud-value">--/--</span>
+            </span>
+          </div>
+        </div>
+        <div id="message-panel" title="タップでメッセージ履歴を開く (p)">
+          <ul id="message-list"></ul>
+          <button id="history-open" type="button" tabindex="-1">履歴</button>
+          <div id="aim-bar" hidden>
+            <span id="aim-text"></span>
+            <span id="aim-buttons">
+              <button type="button" data-aim="prev" title="前の相手 (←, Shift+Tab)">◀</button>
+              <button type="button" data-aim="next" title="次の相手 (→, Tab)">▶</button>
+              <button type="button" data-aim="fire" id="aim-fire" class="primary" title="この相手に (Enter)">使う</button>
+              <button type="button" data-aim="cancel" title="やめる (Esc)">やめる</button>
+            </span>
+          </div>
+        </div>
+        <div id="pad" hidden>
+          <div id="pad-dpad" aria-label="十字キー">
+            <span data-dir="-1,-1">◤</span><span data-dir="0,-1">▲</span><span data-dir="1,-1">◥</span>
+            <span data-dir="-1,0">◀</span><span class="hub"></span><span data-dir="1,0">▶</span>
+            <span data-dir="-1,1">◣</span><span data-dir="0,1">▼</span><span data-dir="1,1">◢</span>
+          </div>
+          <button id="pad-diag" type="button" title="押すと斜めにしか進まない(もう一度で戻る)">斜め</button>
+          <div id="pad-buttons">
+            <button type="button" data-btn="X" class="pad-btn"><b>X</b><small>道具</small></button>
+            <button type="button" data-btn="Y" class="pad-btn"><b>Y</b><small>向き</small></button>
+            <button type="button" data-btn="A" class="pad-btn"><b>A</b><small>攻撃・決定</small></button>
+            <button type="button" data-btn="B" class="pad-btn"><b>B</b><small>戻る<br />ダッシュ</small></button>
+            <button type="button" data-btn="W" class="pad-btn pad-btn-small" title="1ターン待つ（A+B同時押しでも）"><small>足踏み</small></button>
+          </div>
+        </div>
+        </div>
+        </div>
+        <div id="sidebar">
+          <section class="stat-block" id="equipment-block">
+            <h2>装備</h2>
+            <div class="equip-row">
+              <span class="stat-label">武器</span>
+              <div class="equip-body">
+                <span id="weapon-text" class="stat-value">(なし)</span>
+                <div id="weapon-info" class="equip-info"></div>
+              </div>
+            </div>
+            <div class="equip-row">
+              <span class="stat-label">防具</span>
+              <div class="equip-body">
+                <span id="armor-text" class="stat-value">(なし)</span>
+                <div id="armor-info" class="equip-info"></div>
+              </div>
+            </div>
+          </section>
+          <section class="stat-block" id="inventory-block">
+            <h2>
+              <span>持ち物 <span id="gold-text" class="gold" title="所持金">0G</span> <span class="sub">（タップで詳細、もう一度で使う）</span></span>
+              <button id="sort-items" type="button" title="種類ごとに並べ替える (o)">整頓</button>
+            </h2>
+            <ul id="inventory-list"></ul>
+          </section>
+          <section class="stat-block" id="records-block">
+            <h2>記録 <span class="sub">（冒険は自動で保存されます）</span></h2>
+            <ol id="records-list"></ol>
+          </section>
+          <section class="stat-block" id="title-block">
+            <h2>称号 <span id="title-count"></span></h2>
+            <div id="title-next"></div>
+            <details id="title-details">
+              <summary>称号一覧を見る</summary>
+              <div id="title-list"></div>
+            </details>
+          </section>
+      <p id="help-text">
+        移動: 矢印キー / hjkl / yubn（押し続けると歩き続け、敵が見えたり足元に何かあると止まる）　ダッシュ: Shift＋移動キー（拾わずに走る）　攻撃・話す: z / Space / Enter（向いている方向へ。敵がいなくても素振りして罠を見つける）　向き変え: f のあと移動キー（もう一度 f で隣の敵の方を向く、Esc で終わり）　足踏み: s / .　道具: i か c で道具欄（文字キーで選ぶ、x / Esc で戻る。足元の物もここから拾う・使う・投げる）　置く: d → 文字キー　交換: e → 文字キー　投げる: t → 文字キー　拾う / 降りる: g / &gt;　狙う相手: 杖や投げる物の届く敵が2体以上見えている時は、相手を選ぶ（敵をタップ・クリックでその敵へ / Tab・矢印キーで切り替えて Enter / 数字キー / Esc でやめる）　持ち物の整頓: o　メッセージ履歴: p　はい / いいえ: y / n　やり直す: Enter
+      </p>
+      <div id="footer-buttons">
+        <button id="new-game" type="button" title="今の冒険を捨てて最初から始める">最初から</button>
+      </div>
+        </div>
+      </div>
+    </div>
+    <div id="history" hidden>
+      <div id="history-box" role="dialog" aria-modal="true" aria-labelledby="history-title">
+        <div id="history-head">
+          <h2 id="history-title">メッセージ履歴 <span class="sub">（新しいものが下）</span></h2>
+          <button id="history-close" type="button" title="閉じる (Esc / p)">閉じる</button>
+        </div>
+        <ol id="history-list" tabindex="-1"></ol>
+      </div>
+    </div>
+    <div id="offer" hidden>
+      <div id="offer-box" role="dialog" aria-modal="true" aria-labelledby="offer-title">
+        <h2 id="offer-title">追いつかれた！</h2>
+        <p id="offer-text"></p>
+        <div id="offer-buttons">
+          <button id="offer-pay" type="button">払う (y)</button>
+          <button id="offer-refuse" type="button">払わない (n)</button>
+        </div>
+      </div>
+    </div>
+    <div id="clear" hidden>
+      <div id="clear-box" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+        <div id="clear-head">
+          <h2 id="clear-title">ダンジョン踏破！</h2>
+          <button id="clear-close" type="button" title="閉じる (Esc)">閉じる</button>
+        </div>
+        <div id="clear-body">
+          <p id="clear-lead"></p>
+          <div id="clear-total">
+            <span id="clear-rank"></span>
+            <span class="clear-total-label">クリア実績</span>
+            <span id="clear-points"></span>
+          </div>
+          <table id="clear-lines"></table>
+        </div>
+        <div id="clear-foot">
+          <button id="clear-deeper" type="button" title="深層へ進む (Enter)" hidden>深層へ進む</button>
+          <button id="clear-again" type="button" title="新しい冒険を始める">新しい冒険へ</button>
+        </div>
+      </div>
+    </div>
+
+<style>
+  #practice { position: fixed; inset: 0; z-index: 100; overflow-y: auto; background: #14141c; color: #e6e6ee; font: 15px/1.6 sans-serif; }
+  #practice-box { max-width: 560px; margin: 0 auto; padding-block: calc(24px + env(safe-area-inset-top, 0px)) 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  #practice h1 { font-size: 20px; margin: 0 0 4px; }
+  #practice p { margin: 0 0 16px; color: #a8a8b8; }
+  #practice button { display: block; width: 100%; box-sizing: border-box; margin: 0 0 10px; padding: 12px 14px; border: 1px solid #3a3a4c; border-radius: 6px; background: #20202c; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  #practice button:hover { background: #2a2a3a; }
+  #practice button small { display: block; color: #a8a8b8; }
+  #practice #practice-continue { margin-bottom: 24px; border-color: #5a5a78; }
+</style>
+<div id="practice">
+  <div id="practice-box">
+    <h1>特別な階の練習</h1>
+    <p>お店や宝物庫など、ふつうとは違う階を練習できます。BOT（上級者）がその階に着いた時点から遊びます。選び直すときは、このページを開き直してください。</p>
+    <button id="practice-continue" hidden>続きから遊ぶ<small>前にこのページで遊んだところから</small></button>
+    <div id="practice-saves"></div>
+  </div>
+</div>
+<script type="module">
+  const SAVES = [{"id":"shop-9","name":"行商人の店 9階","how":"品物を買う・売る・盗む。店主と番兵の強さを試せる","info":"HP 107 / 毒牙の剣 / 鉄の鎧 / 79G"},{"id":"shop-33","name":"行商人の店 33階","how":"深い階の店。値段も店主も上がっている","info":"HP 437 / 会心の短剣 / 修羅の鎧 / 2952G"},{"id":"shop-57","name":"行商人の店 57階","how":"さらに深い階の店","info":"HP 562 / 毒牙の剣 / 疾風の鎧 / 7617G"},{"id":"gold-12","name":"黄金の階 12階","how":"ゴールドの山がたくさん落ちている","info":"HP 151 / 鋼の剣 / 革の鎧 / 555G"},{"id":"captive-11","name":"捕われ人 11階","how":"眠る敵に囲まれた冒険者を助け出す","info":"HP 147 / 業火の剣 / 鋼の鎧 / 339G"},{"id":"house-14","name":"モンスターハウス 14階","how":"敵が詰まった部屋がある","info":"HP 161 / 業火の剣 / 鋼の鎧 / 540G"},{"id":"vault-15","name":"宝物庫 15階","how":"品物と金貨の部屋。床の半分に隠れた罠","info":"HP 223 / 鉄の剣 / 棘の鎧 / 474G"},{"id":"trapfield-18","name":"罠の階 18階","how":"罠がいつもよりずっと多い","info":"HP 249 / 鉄の剣 / 魔法の鎧 / 222G"},{"id":"bigroom-23","name":"大部屋 23階","how":"壁のない大広間。敵から隠れられない","info":"HP 336 / 吸血の剣 / 棘の鎧 / 2556G"},{"id":"restless-27","name":"殺気立つ階 27階","how":"敵がみな起きていて、数も多い","info":"HP 392 / 毒牙の剣 / 魔法の鎧 / 1929G"}];
+  const SAVE_KEY = 'dungeon-save-v1-events';
+  const practice = document.getElementById('practice');
+  const play = () => {
+    practice.remove();
+    const s = document.createElement('script');
+    s.type = 'module';
+    s.src = "../assets/index-s1_YwxwI.js";
+    document.body.append(s);
+  };
+  const store = (text) => {
+    try { localStorage.setItem(SAVE_KEY, text); return true; } catch { return false; }
+  };
+  let hasSave = false;
+  try { hasSave = localStorage.getItem(SAVE_KEY) !== null; } catch {}
+  const cont = document.getElementById('practice-continue');
+  cont.hidden = !hasSave;
+  cont.onclick = play;
+  for (const { id, name, how, info } of SAVES) {
+    const button = document.createElement('button');
+    button.textContent = name;
+    const small = document.createElement('small');
+    small.textContent = how + '　' + info;
+    button.append(small);
+    button.onclick = async () => {
+      button.disabled = true;
+      const text = await fetch('saves/' + id + '.json').then((r) => r.text());
+      if (!store(text)) {
+        small.textContent = 'このブラウザでは保存領域が使えないため、始められません';
+        return;
+      }
+      play();
+    };
+    document.getElementById('practice-saves').append(button);
+  }
+</script>
+
+</body>
+</html>
