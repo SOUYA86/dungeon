@@ -8,7 +8,7 @@
 <title>ボス戦の練習</title>
 </head>
 <body>
-<link rel="stylesheet" href="../assets/index-DInp46H_.css">
+<link rel="stylesheet" href="../assets/index-D990S9Hs.css">
 <div id="app">
       <div id="game-container">
         <div id="left-col">
@@ -20,6 +20,14 @@
           <button id="pad-toggle" type="button" title="画面のタップ操作と、十字キーとボタンの操作を切り替える">パッド</button>
           <button id="dpad-mode" type="button" title="十字キーを、触れたところから滑らせて動かすフリック操作に切り替える(もう一度で戻す)" hidden>十字</button>
           <button id="full-toggle" type="button" title="アドレスバーなどを消して画面いっぱいにする(もう一度で戻す)" hidden>全画面</button>
+          <div id="tutorial" hidden>
+            <div id="tutorial-head">
+              <span id="tutorial-count"></span>
+              <b id="tutorial-title"></b>
+              <button id="tutorial-quit" type="button" title="チュートリアルをやめてタイトルに戻る">やめる</button>
+            </div>
+            <p id="tutorial-text"></p>
+          </div>
           <div id="ask" hidden>
             <p id="ask-text"></p>
             <div id="ask-buttons">
@@ -113,8 +121,53 @@
         移動: 矢印キー / hjkl / yubn（押し続けると歩き続け、敵が見えたり足元に何かあると止まる）　ダッシュ: Shift＋移動キー（拾わずに走る）　攻撃・話す: z / Space / Enter（向いている方向へ。敵がいなくても素振りして罠を見つける）　向き変え: f のあと移動キー（もう一度 f で隣の敵の方を向く、Esc で終わり）　足踏み: s / .　道具: i か c で道具欄（文字キーで選ぶ、x / Esc で戻る。足元の物もここから拾う・使う・投げる）　置く: d → 文字キー　交換: e → 文字キー　投げる: t → 文字キー　拾う / 降りる: g / &gt;　狙う相手: 杖や投げる物の届く敵が2体以上見えている時は、相手を選ぶ（敵をタップ・クリックでその敵へ / Tab・矢印キーで切り替えて Enter / 数字キー / Esc でやめる）　持ち物の整頓: o　メッセージ履歴: p　はい / いいえ: y / n　やり直す: Enter
       </p>
       <div id="footer-buttons">
+        <button id="open-book" type="button" title="これまでに出会った敵、見つけたアイテムとルーン">図鑑</button>
+        <button id="to-title" type="button" title="タイトル画面に戻る（冒険は保存されたまま）">タイトルへ</button>
         <button id="new-game" type="button" title="今の冒険を捨てて最初から始める">最初から</button>
       </div>
+        </div>
+      </div>
+    </div>
+    <div id="title-screen" hidden>
+      <div id="title-box" role="dialog" aria-modal="true" aria-labelledby="title-name">
+        <svg id="title-logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="4" y="4" width="56" height="56" rx="6" fill="#1c1c28" stroke="#4a4a66" stroke-width="2" />
+          <path d="M12 50h10v-8h10v-8h10v-8h10v-8" fill="none" stroke="#e8c870" stroke-width="4" stroke-linejoin="round" />
+          <path d="M12 50h40" stroke="#6a6a88" stroke-width="2" />
+        </svg>
+        <h1 id="title-name">不思議のダンジョン<small>試作</small></h1>
+        <p id="title-note" hidden></p>
+        <div id="title-menu">
+          <button id="title-continue" type="button" hidden>つづきから<small id="title-continue-info"></small></button>
+          <button id="title-new" type="button">はじめから<small>1階から冒険を始める</small></button>
+          <button id="title-tutorial" type="button">チュートリアル<small>操作とルールを、部屋ごとに練習する</small></button>
+          <button id="title-book" type="button">図鑑<small>これまでに出会った敵、見つけたアイテムとルーン</small></button>
+        </div>
+        <div id="title-confirm" hidden>
+          <p id="title-confirm-text"></p>
+          <div id="title-confirm-buttons">
+            <button id="title-confirm-yes" type="button">捨てて始める</button>
+            <button id="title-confirm-no" type="button">やめる</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="book" hidden>
+      <div id="book-box" role="dialog" aria-modal="true" aria-labelledby="book-title">
+        <div id="book-head">
+          <h2 id="book-title">図鑑</h2>
+          <span id="book-count"></span>
+          <button id="book-close" type="button" title="閉じる (Esc)">閉じる</button>
+        </div>
+        <div id="book-tabs" role="tablist">
+          <button type="button" role="tab" data-tab="monsters">敵<small></small></button>
+          <button type="button" role="tab" data-tab="items">アイテム<small></small></button>
+          <button type="button" role="tab" data-tab="runes">ルーン<small></small></button>
+        </div>
+        <div id="book-grid"></div>
+        <p id="book-help">十字キー・矢印で選ぶ　A・Enterでくわしく　B・Escで戻る　X・Yで見出しを切り替え</p>
+        <div id="book-detail" hidden>
+          <button id="book-back" type="button">◀ 一覧へ</button>
         </div>
       </div>
     </div>
@@ -185,7 +238,7 @@
     practice.remove();
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = "../assets/index-s1_YwxwI.js";
+    s.src = "../assets/index-a-QAsG45.js";
     document.body.append(s);
   };
   const store = (text) => {
