@@ -8,7 +8,7 @@
 <title>特別な階の練習</title>
 </head>
 <body>
-<link rel="stylesheet" href="../assets/index-D990S9Hs.css">
+<link rel="stylesheet" href="../assets/index-ChAG01aE.css">
 <div id="app">
       <div id="game-container">
         <div id="left-col">
@@ -142,6 +142,7 @@
           <button id="title-new" type="button">はじめから<small>1階から冒険を始める</small></button>
           <button id="title-tutorial" type="button">チュートリアル<small>操作とルールを、部屋ごとに練習する</small></button>
           <button id="title-book" type="button">図鑑<small>これまでに出会った敵、見つけたアイテムとルーン</small></button>
+          <button id="title-opening" type="button">オープニング<small>冒険が始まるまでの物語を見る</small></button>
         </div>
         <div id="title-confirm" hidden>
           <p id="title-confirm-text"></p>
@@ -149,6 +150,17 @@
             <button id="title-confirm-yes" type="button">捨てて始める</button>
             <button id="title-confirm-no" type="button">やめる</button>
           </div>
+        </div>
+      </div>
+    </div>
+    <div id="opening" hidden role="dialog" aria-modal="true" aria-label="オープニング">
+      <div id="opening-box">
+        <canvas id="opening-stage"></canvas>
+        <p id="opening-text" aria-live="polite"></p>
+        <div id="opening-foot">
+          <span id="opening-count"></span>
+          <span id="opening-more" hidden>▼</span>
+          <button id="opening-skip" type="button">スキップ</button>
         </div>
       </div>
     </div>
@@ -238,7 +250,7 @@
     practice.remove();
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = "../assets/index-a-QAsG45.js";
+    s.src = "../assets/index-Bbmw92Hs.js";
     document.body.append(s);
   };
   const store = (text) => {

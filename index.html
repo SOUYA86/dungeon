@@ -14,8 +14,8 @@
     <link rel="apple-touch-icon" href="./icon-180.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>不思議のダンジョン試作</title>
-    <script type="module" crossorigin src="./assets/index-a-QAsG45.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D990S9Hs.css">
+    <script type="module" crossorigin src="./assets/index-Bbmw92Hs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ChAG01aE.css">
   </head>
   <body>
     <div id="app">
@@ -151,6 +151,7 @@
           <button id="title-new" type="button">はじめから<small>1階から冒険を始める</small></button>
           <button id="title-tutorial" type="button">チュートリアル<small>操作とルールを、部屋ごとに練習する</small></button>
           <button id="title-book" type="button">図鑑<small>これまでに出会った敵、見つけたアイテムとルーン</small></button>
+          <button id="title-opening" type="button">オープニング<small>冒険が始まるまでの物語を見る</small></button>
         </div>
         <div id="title-confirm" hidden>
           <p id="title-confirm-text"></p>
@@ -158,6 +159,17 @@
             <button id="title-confirm-yes" type="button">捨てて始める</button>
             <button id="title-confirm-no" type="button">やめる</button>
           </div>
+        </div>
+      </div>
+    </div>
+    <div id="opening" hidden role="dialog" aria-modal="true" aria-label="オープニング">
+      <div id="opening-box">
+        <canvas id="opening-stage"></canvas>
+        <p id="opening-text" aria-live="polite"></p>
+        <div id="opening-foot">
+          <span id="opening-count"></span>
+          <span id="opening-more" hidden>▼</span>
+          <button id="opening-skip" type="button">スキップ</button>
         </div>
       </div>
     </div>
@@ -219,6 +231,6 @@
           <button id="clear-again" type="button" title="新しい冒険を始める">新しい冒険へ</button>
         </div>
       </div>
-    </div>
+    </div>
   </body>
 </html>
