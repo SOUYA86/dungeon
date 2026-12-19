@@ -8,7 +8,7 @@
 <title>ボス戦の練習</title>
 </head>
 <body>
-<link rel="stylesheet" href="../assets/index-ChAG01aE.css">
+<link rel="stylesheet" href="../assets/index-mdZCj0qb.css">
 <div id="app">
       <div id="game-container">
         <div id="left-col">
@@ -202,6 +202,27 @@
         </div>
       </div>
     </div>
+    <div id="town" hidden>
+      <div id="town-box" role="dialog" aria-modal="true" aria-labelledby="town-title">
+        <canvas id="town-scene" width="480" height="150"></canvas>
+        <div id="town-head">
+          <h2 id="town-title">麓の街</h2>
+          <span id="town-points"></span>
+        </div>
+        <p id="town-say"></p>
+        <div id="town-tabs" role="tablist">
+          <button type="button" data-tab="smith" role="tab">鍛冶屋<small>装備</small></button>
+          <button type="button" data-tab="shop" role="tab">道具屋<small>持ち物</small></button>
+          <button type="button" data-tab="elder" role="tab">長老<small>街の称号</small></button>
+        </div>
+        <div id="town-list"></div>
+        <div id="town-foot">
+          <span id="town-cart"></span>
+          <button id="town-go" type="button" title="出発する (Y・f)">出発する</button>
+        </div>
+        <p id="town-help">↑↓で選ぶ　←→で店を切り替え　A・Enterで選ぶ　B・Escで取り消す　Y・fで出発</p>
+      </div>
+    </div>
     <div id="clear" hidden>
       <div id="clear-box" role="dialog" aria-modal="true" aria-labelledby="clear-title">
         <div id="clear-head">
@@ -216,6 +237,7 @@
             <span id="clear-points"></span>
           </div>
           <table id="clear-lines"></table>
+          <p id="clear-earned" hidden></p>
         </div>
         <div id="clear-foot">
           <button id="clear-deeper" type="button" title="深層へ進む (Enter)" hidden>深層へ進む</button>
@@ -250,7 +272,7 @@
     practice.remove();
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = "../assets/index-DOtbZ0k9.js";
+    s.src = "../assets/index-Bp5-B7tf.js";
     document.body.append(s);
   };
   const store = (text) => {
