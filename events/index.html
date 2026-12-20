@@ -6,10 +6,25 @@
 <meta name="theme-color" content="#121218">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <title>特別な階の練習</title>
+<style>html { background: #121218; color-scheme: dark; }</style>
 </head>
 <body>
 <link rel="stylesheet" href="../assets/index-BAV9Kqi3.css">
-<div id="app">
+<!-- Shown from the first moment until the game is up (main.ts takes it away): its styles are here, as style.css
+         comes later. The flames are OpeningArt.ts's. -->
+    <div id="loading" role="status">
+      <style>#loading{z-index:90;color:#f0e6c8;background:radial-gradient(circle at 50% 42%,#2e2018,#121218 60%);flex-direction:column;justify-content:center;align-items:center;gap:18px;font:15px/1.6 Segoe UI,system-ui,sans-serif;transition:opacity .3s;display:flex;position:fixed;inset:0}#loading.done{opacity:0;pointer-events:none}#loading-torch{width:42px;height:96px;position:relative}#loading-torch svg{opacity:0;width:42px;height:54px;animation:.36s step-end infinite loading-flame;position:absolute;top:0;left:0}#loading-torch svg:nth-child(2){animation-delay:.12s}#loading-torch svg:nth-child(3){animation-delay:.24s}#loading-torch i{box-sizing:border-box;background:linear-gradient(90deg,#8a5a30 33%,#6a4222 33% 66%,#4a2c16 66%);border-top:6px solid #5a5a68;width:18px;height:42px;position:absolute;top:54px;left:12px}#loading p{letter-spacing:.16em;margin:0}#loading p span{animation:1.2s step-end infinite loading-dot}#loading p span:nth-child(2){animation-delay:.2s}#loading p span:nth-child(3){animation-delay:.4s}#loading small{left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom,0px));text-align:center;color:#a8a8b8;opacity:0;font-size:12px;animation:.5s 15s forwards loading-late;position:absolute}@keyframes loading-flame{0%{opacity:1}33.4%{opacity:0}}@keyframes loading-dot{0%{opacity:1}60%{opacity:0}}@keyframes loading-late{to{opacity:1}}@media (prefers-reduced-motion:reduce){#loading-torch svg,#loading p span{animation:none}#loading-torch svg:first-child{opacity:1}}</style>
+      <div id="loading-torch" aria-hidden="true">
+          <svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path fill="#c03a10" d="M0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM2 8h3v1h-3z" /><path fill="#ff8a20" d="M2 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM1 6h2v1h-2zM4 6h2v1h-2zM2 7h3v1h-3z" /><path fill="#ffd860" d="M3 0h1v1h-1zM2 1h2v1h-2zM3 2h1v1h-1zM2 3h2v1h-2zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM3 6h1v1h-1z" /><path fill="#fff8d8" d="M3 4h1v1h-1zM3 5h1v1h-1z" /></svg>
+          <svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path fill="#c03a10" d="M0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM2 8h3v1h-3z" /><path fill="#ff8a20" d="M2 2h1v1h-1zM4 2h1v1h-1zM2 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM1 6h2v1h-2zM5 6h1v1h-1zM2 7h3v1h-3z" /><path fill="#ffd860" d="M3 0h1v1h-1zM3 1h2v1h-2zM3 2h1v1h-1zM3 3h2v1h-2zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM3 6h2v1h-2z" /><path fill="#fff8d8" d="M3 4h1v1h-1zM3 5h1v1h-1z" /></svg>
+          <svg viewBox="0 0 7 9" shape-rendering="crispEdges"><path fill="#c03a10" d="M0 5h1v1h-1zM6 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM2 8h3v1h-3z" /><path fill="#ff8a20" d="M1 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM4 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM1 5h1v1h-1zM5 5h1v1h-1zM1 6h3v1h-3zM5 6h1v1h-1zM2 7h3v1h-3z" /><path fill="#ffd860" d="M2 0h1v1h-1zM2 1h2v1h-2zM2 2h2v1h-2zM2 3h2v1h-2zM2 4h1v1h-1zM4 4h1v1h-1zM2 5h2v1h-2zM4 6h1v1h-1z" /><path fill="#fff8d8" d="M3 4h1v1h-1zM4 5h1v1h-1z" /></svg>
+          <i></i>
+      </div>
+      <p>読み込み中<span>.</span><span>.</span><span>.</span></p>
+      <small>時間がかかっています。進まないときは、ページを開き直してください。</small>
+    </div>
+    
+    <div id="app">
       <div id="game-container">
         <div id="left-col">
         <div id="sticky-stack">
@@ -269,10 +284,13 @@
   const SAVE_KEY = 'dungeon-save-v1-events';
   const practice = document.getElementById('practice');
   const play = () => {
+    // (the game's loading screen, under the list until now, begins anew)
+    const loading = document.getElementById('loading');
+    loading?.replaceWith(loading.cloneNode(true));
     practice.remove();
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = "../assets/index-zLkxdaAr.js";
+    s.src = "../assets/index-CcxEYQic.js";
     document.body.append(s);
   };
   const store = (text) => {
