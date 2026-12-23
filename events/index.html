@@ -9,7 +9,7 @@
 <style>html { background: #121218; color-scheme: dark; }</style>
 </head>
 <body>
-<link rel="stylesheet" href="../assets/index-BAV9Kqi3.css">
+<link rel="stylesheet" href="../assets/index-CItkfZ8t.css">
 <!-- Shown from the first moment until the game is up (main.ts takes it away): its styles are here, as style.css
          comes later. The flames are OpeningArt.ts's. -->
     <div id="loading" role="status">
@@ -87,6 +87,7 @@
           <button id="pad-diag" type="button" title="押すと斜めにしか進まない(もう一度で戻る)">斜め</button>
           <div id="pad-buttons">
             <button type="button" data-btn="X" class="pad-btn"><b>X</b><small>道具</small></button>
+            <button type="button" id="pad-menu-open" title="図鑑・称号・記録・設定・最初から・タイトルへ">メニュー</button>
             <button type="button" data-btn="Y" class="pad-btn"><b>Y</b><small>向き</small></button>
             <button type="button" data-btn="A" class="pad-btn"><b>A</b><small>攻撃・決定</small></button>
             <button type="button" data-btn="B" class="pad-btn"><b>B</b><small>戻る<br />ダッシュ</small></button>
@@ -198,6 +199,32 @@
         </div>
       </div>
     </div>
+    <div id="game-menu" hidden>
+      <div id="game-menu-box" role="dialog" aria-modal="true" aria-labelledby="game-menu-title">
+        <div id="game-menu-head">
+          <button id="menu-back" type="button" hidden>◀ 戻る</button>
+          <h2 id="game-menu-title">メニュー</h2>
+          <button id="menu-close" type="button" title="閉じる (Esc)">閉じる</button>
+        </div>
+        <div id="menu-main" class="menu-page">
+          <button type="button" data-go="book">図鑑<small>出会った敵、見つけたアイテムとルーン</small></button>
+          <button type="button" data-go="titles">称号<small>手に入れた称号と、次の称号</small></button>
+          <button type="button" data-go="records">記録<small>これまでの冒険の結果</small></button>
+          <button type="button" data-go="settings">設定<small>BGM・地図・十字キー・全画面</small></button>
+          <button type="button" data-go="new">最初から<small>今の冒険を捨てて、1階から始める</small></button>
+          <button type="button" data-go="title">タイトルへ戻る<small>冒険は保存されたまま</small></button>
+        </div>
+        <div id="menu-titles" class="menu-page" hidden></div>
+        <div id="menu-records" class="menu-page" hidden></div>
+        <div id="menu-settings" class="menu-page" hidden>
+          <div class="menu-setting" data-for="sfc-toggle"><span>スーパーファミコン風のBGM<small>オフでオーケストラ</small></span></div>
+          <div class="menu-setting" data-for="map-toggle"><span>踏破した範囲の地図を重ねる<small>m キーでも</small></span></div>
+          <div class="menu-setting" data-for="dpad-mode"><span>十字キーをフリック操作にする<small>触れたところから滑らせた向きへ進む</small></span></div>
+          <div class="menu-setting" data-for="full-toggle"><span>全画面にする<small>アドレスバーなどを消す</small></span></div>
+          <div class="menu-setting" data-for="pad-toggle"><span>十字キーとボタンを出す<small>オフで画面のタップとキーボードの操作</small></span></div>
+        </div>
+      </div>
+    </div>
     <div id="history" hidden>
       <div id="history-box" role="dialog" aria-modal="true" aria-labelledby="history-title">
         <div id="history-head">
@@ -290,7 +317,7 @@
     practice.remove();
     const s = document.createElement('script');
     s.type = 'module';
-    s.src = "../assets/index-DiOO9MU8.js";
+    s.src = "../assets/index-DSncyvxR.js";
     document.body.append(s);
   };
   const store = (text) => {
