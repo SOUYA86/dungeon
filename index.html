@@ -16,7 +16,10 @@
     <title>不思議のダンジョン試作</title>
     <!-- (dark from the first moment, before any of the styles have come) -->
     <style>html{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#121218}</style>
-    <script type="module" crossorigin src="./assets/index-BF1OxtZv.js"></script>
+    <!-- (the dev server's trap lab, ?lab=traps -- main.ts, trapLab.ts -- keeps its run apart from the game's; set before
+         the game's scripts read it) -->
+    <script>if (/[?&]lab=traps(&|$)/.test(location.search)) document.documentElement.dataset.saveSlot = 'lab-traps';</script>
+    <script type="module" crossorigin src="./assets/index-3mqFoX2Z.js"></script>
   </head>
   <body>
     <!-- Shown from the first moment until the game is up (main.ts takes it away): its styles are here, as style.css
