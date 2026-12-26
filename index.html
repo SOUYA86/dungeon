@@ -19,7 +19,7 @@
     <!-- (the dev server's trap lab, ?lab=traps -- main.ts, trapLab.ts -- keeps its run apart from the game's; set before
          the game's scripts read it) -->
     <script>if (/[?&]lab=traps(&|$)/.test(location.search)) document.documentElement.dataset.saveSlot = 'lab-traps';</script>
-    <script type="module" crossorigin src="./assets/index-3mqFoX2Z.js"></script>
+    <script type="module" crossorigin src="./assets/index-DhDbrpME.js"></script>
   </head>
   <body>
     <!-- Shown from the first moment until the game is up (main.ts takes it away): its styles are here, as style.css
@@ -35,7 +35,7 @@
       <p>読み込み中<span>.</span><span>.</span><span>.</span></p>
       <small>時間がかかっています。進まないときは、ページを開き直してください。</small>
     </div>
-    <link rel="stylesheet" crossorigin href="./assets/index-CItkfZ8t.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-DBjhmpdE.css">
     <div id="app">
       <div id="game-container">
         <div id="left-col">
@@ -45,6 +45,8 @@
           <button id="map-toggle" type="button" title="踏破した範囲の地図を重ねる/消す (m)">地図</button>
           <button id="sfc-toggle" type="button" title="BGMをスーパーファミコン風(標準)とオーケストラで切り替える">SFC</button>
           <button id="pad-toggle" type="button" title="画面のタップ操作と、十字キーとボタンの操作を切り替える">パッド</button>
+          <button id="fps-toggle" type="button" title="動いている間に絵を描く回数を変える(1秒に60→40→30回)。少ないほど本体が熱くなりにくい">画面 30</button>
+          <button id="speed-toggle" type="button" title="歩く速さを変える(押すたびに とても遅い→遅い→ふつう→速い→とても速い)">速さ ふつう</button>
           <button id="dpad-mode" type="button" title="十字キーを、触れたところから滑らせて動かすフリック操作に切り替える(もう一度で戻す)" hidden>十字</button>
           <button id="full-toggle" type="button" title="アドレスバーなどを消して画面いっぱいにする(もう一度で戻す)" hidden>全画面</button>
           <div id="tutorial" hidden>
@@ -222,7 +224,7 @@
           <button type="button" data-go="book">図鑑<small>出会った敵、見つけたアイテムとルーン</small></button>
           <button type="button" data-go="titles">称号<small>手に入れた称号と、次の称号</small></button>
           <button type="button" data-go="records">記録<small>これまでの冒険の結果</small></button>
-          <button type="button" data-go="settings">設定<small>BGM・地図・十字キー・全画面</small></button>
+          <button type="button" data-go="settings">設定<small>BGM・歩く速さ・画面の動き・地図・十字キー・全画面</small></button>
           <button type="button" data-go="new">最初から<small>今の冒険を捨てて、1階から始める</small></button>
           <button type="button" data-go="title">タイトルへ戻る<small>冒険は保存されたまま</small></button>
         </div>
@@ -230,6 +232,8 @@
         <div id="menu-records" class="menu-page" hidden></div>
         <div id="menu-settings" class="menu-page" hidden>
           <div class="menu-setting" data-for="sfc-toggle"><span>スーパーファミコン風のBGM<small>オフでオーケストラ</small></span></div>
+          <div class="menu-setting" data-for="speed-toggle"><span>歩く速さ<small>押すたびに変わる（とても遅い〜とても速い）</small></span></div>
+          <div class="menu-setting" data-for="fps-toggle"><span>画面の動き<small>ふつうは30回／秒。なめらか（60回）にするほど本体が熱くなりやすい</small></span></div>
           <div class="menu-setting" data-for="map-toggle"><span>踏破した範囲の地図を重ねる<small>m キーでも</small></span></div>
           <div class="menu-setting" data-for="dpad-mode"><span>十字キーをフリック操作にする<small>触れたところから滑らせた向きへ進む</small></span></div>
           <div class="menu-setting" data-for="full-toggle"><span>全画面にする<small>アドレスバーなどを消す</small></span></div>
