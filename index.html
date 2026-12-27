@@ -19,7 +19,7 @@
     <!-- (the dev server's trap lab, ?lab=traps -- main.ts, trapLab.ts -- keeps its run apart from the game's; set before
          the game's scripts read it) -->
     <script>if (/[?&]lab=traps(&|$)/.test(location.search)) document.documentElement.dataset.saveSlot = 'lab-traps';</script>
-    <script type="module" crossorigin src="./assets/index-DJ3-bDk6.js"></script>
+    <script type="module" crossorigin src="./assets/index-CqiVCLji.js"></script>
   </head>
   <body>
     <!-- Shown from the first moment until the game is up (main.ts takes it away): its styles are here, as style.css
@@ -35,13 +35,15 @@
       <p>読み込み中<span>.</span><span>.</span><span>.</span></p>
       <small>時間がかかっています。進まないときは、ページを開き直してください。</small>
     </div>
-    <link rel="stylesheet" crossorigin href="./assets/index-DBjhmpdE.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Bw4M4HKI.css">
     <div id="app">
       <div id="game-container">
         <div id="left-col">
         <div id="sticky-stack">
         <div id="map-area">
           <canvas id="game-canvas"></canvas>
+          <div id="danger-veil" aria-hidden="true"></div>
+          <div id="danger-badge" role="status" hidden></div>
           <button id="map-toggle" type="button" title="踏破した範囲の地図を重ねる/消す (m)">地図</button>
           <button id="sfc-toggle" type="button" title="BGMをスーパーファミコン風(標準)とオーケストラで切り替える">SFC</button>
           <button id="pad-toggle" type="button" title="画面のタップ操作と、十字キーとボタンの操作を切り替える">パッド</button>
